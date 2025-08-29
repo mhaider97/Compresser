@@ -17,9 +17,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.zip.ZipException;
-import java.util.zip.ZipFile;
 import java.io.File;
 import java.util.ArrayList;
+
+import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.model.ZipParameters;
 import net.lingala.zip4j.util.Zip4jConstants;
 import javax.swing.BorderFactory;
@@ -355,9 +356,9 @@ public class compresser extends JFrame{
 						parameters.setAesKeyStrength(Zip4jConstants.AES_STRENGTH_256);
 						parameters.setPassword(reenter.getPassword());
 					}
-					//zipfile.addFiles(filestoadd, parameters);
+					zipfile.addFiles(filestoadd, parameters);
 					
-				} catch (IOException e) {
+				} catch (net.lingala.zip4j.exception.ZipException e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
